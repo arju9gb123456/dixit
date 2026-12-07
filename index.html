@@ -363,7 +363,7 @@ form.qf h3{grid-column:1/-1;font-size:clamp(22px,3vw,26px);color:var(--ink);font
 .ct-info i svg{width:22px;height:22px;color:var(--blue-2)}
 .ct-info span{min-width:0}
 .ct-info small{display:block;font:600 10.5px var(--H);letter-spacing:.16em;color:var(--grey);text-transform:uppercase}
-.ct-info b{font:600 16.5px var(--H);color:var(--ink);overflow-wrap:anywhere}
+.ct-info b{font:600 16.5px var(--H);color:var(--ink);overflow-wrap:break-word}
 
 /* ---------- CTA band + Footer ---------- */
 .band{padding:0;background:#fff}
@@ -480,6 +480,8 @@ footer{background:var(--ink);color:#93aab6;padding:170px 0 calc(28px + var(--sab
   .band-in .b .btn{padding:0 10px}
   .ft{grid-template-columns:minmax(0,1fr);gap:28px}
   .copy{flex-direction:column}
+  footer{padding-bottom:calc(96px + var(--sab))}
+  .ct-info b{font-size:15px}
   .lightbox{padding:70px 10px}
   .lb-p,.lb-n{top:auto;bottom:calc(64px + var(--sab));transform:none}
   .lb-p{left:calc(50% - 60px)}.lb-n{right:calc(50% - 60px)}
@@ -846,7 +848,7 @@ function render(){
 
   document.getElementById("ctGrid").innerHTML=K.persons.map((p,i)=>`<div class="ct-card rv" style="--dl:${i*.08}s"><div class="av">${esc([...p.name][0]||"")}</div><small>CONTACT PERSON</small><h3>${esc(p.name)}</h3><a class="ph" href="${tel(p.phone)}">${esc(p.phone)}</a><a class="btn btn-blue btn-sm" href="${tel(p.phone)}">${PH} Call Now</a></div>`).join("");
   document.getElementById("ctMail").href="mailto:"+K.email+"?subject="+encodeURIComponent("Construction Enquiry");
-  document.getElementById("ctMailTxt").textContent=K.email;
+  document.getElementById("ctMailTxt").innerHTML=esc(K.email).replace("@","<wbr>@");
   document.getElementById("ftCt").innerHTML=K.persons.map(p=>`<li><a href="${tel(p.phone)}">${esc(p.name)} – ${esc(p.phone)}</a></li>`).join("")+`<li><a href="mailto:${esc(K.email)}">${esc(K.email)}</a></li><li>${esc(K.location)}</li>`;
 
   document.getElementById("float").innerHTML=
@@ -875,7 +877,7 @@ function renderProjects(filter){
   g.querySelectorAll(".ba input").forEach(r=>r.addEventListener("input",()=>{const ba=r.parentElement; ba.querySelector(".after").style.clipPath=`inset(0 0 0 ${r.value}%)`; ba.querySelector(".handle").style.left=r.value+"%";}));
 
   if(window.GAL_DONE) return;
-  const imgs=[]; PROJECTS.forEach(p=>{[["",p.image_url],["Before",p.before_url],["After",p.after_url]].forEach(([t,u])=>{if(u) imgs.push({src:DEStore.img(u),cap:p.title+(t?" ("+t+")":""),ref:p.is_sample});});});
+  const imgs=[]; PROJECTS.forEach(p=>{[["",p.image_url],["Before",p.before_url],["After",p.after_url]].forEach(([t,u])=>{if(u) imgs.push({src:DEStore.img(u),cap:p.title.replace(/\s*\(Before \/ After\)/i,"")+(t?" ("+t+")":""),ref:p.is_sample});});});
   window.GAL=imgs; window.GAL_DONE=true;
   document.getElementById("gal").innerHTML=imgs.length?imgs.map((m,i)=>`<figure class="rv" style="--dl:${(i%4)*.06}s" data-i="${i}">${IMG(m.src,m.cap,"(max-width:640px) 46vw, 25vw")}${m.ref?'<span class="ref">Reference</span>':""}<span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span><figcaption>${esc(m.cap)}</figcaption></figure>`).join(""):'<p class="empty">Gallery photos coming soon.</p>';
   document.querySelectorAll("#gal figure").forEach(f=>f.onclick=()=>openLB(+f.dataset.i));
