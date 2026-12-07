@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# Domain final hone ke baad niche wali line uncomment karke domain daalo:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml

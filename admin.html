@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · DIKSHIT ENTERPRISES</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2BA3DC;--blue-d:#1C86BA;--blue-l:#E8F5FC;--grey:#5E7F8F;--grey-l:#EEF2F4;--navy:#0E2A3B;--line:#dbe4e8;--ink:#1B2B34;--muted:#5d6f78;--red:#d0453b;--green:#178d48}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hind",system-ui,sans-serif;background:var(--grey-l);color:var(--ink);font-size:15.5px}
+h1,h2,h3{font-family:"Archivo",sans-serif;color:var(--navy)}
+button,.btn{font:700 14px "Archivo",sans-serif;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;background:var(--blue);color:#fff;display:inline-flex;gap:6px;align-items:center;text-decoration:none}
+.btn:hover{background:var(--blue-d)}
+.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.red{background:#fff;color:var(--red);border:1.5px solid #f1c9c5}
+.btn.sm{padding:6px 11px;font-size:13px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;font:15px "Hind",sans-serif;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font:700 12.5px "Archivo",sans-serif;color:var(--navy);margin:12px 0 5px;letter-spacing:.02em}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--navy)}
+.lg{background:#fff;border-radius:18px;padding:34px;width:min(400px,100%)}
+.lg img{height:80px;margin:0 auto 10px;display:block}
+.lg h2{text-align:center;margin-bottom:6px}
+.lg p{text-align:center;color:var(--muted);font-size:14px}
+/* layout */
+#app{display:none;min-height:100vh;grid-template-columns:240px 1fr}
+aside{background:var(--navy);color:#cfe2ec;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+aside .b{display:flex;gap:10px;align-items:center;padding:4px 8px 20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+aside .b img{height:36px;background:#fff;border-radius:8px;padding:3px}
+aside .b b{font:800 14px "Archivo",sans-serif;color:#fff;display:block}
+aside .b small{font-size:11.5px;color:#8fb2c3}
+aside nav button{display:flex;width:100%;background:none;color:#cfe2ec;justify-content:flex-start;padding:11px 12px;margin-bottom:2px;font-weight:600}
+aside nav button.on,aside nav button:hover{background:rgba(43,163,220,.18);color:#fff}
+aside nav .cnt{margin-left:auto;background:var(--blue);color:#fff;border-radius:999px;padding:0 8px;font-size:12px}
+aside .foot{margin-top:20px;display:grid;gap:8px}
+aside .foot a,aside .foot button{background:rgba(255,255,255,.08);color:#fff;justify-content:center}
+main{padding:28px;max-width:1100px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{font-size:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.demo{background:#fff4d6;color:#6b5200;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.save-bar{display:flex;gap:10px;align-items:center;margin-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;transition:.3s;z-index:99;font-weight:600}
+.toast.on{transform:translateX(-50%)}
+.item{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:#fbfcfd;position:relative}
+.item .x{position:absolute;top:12px;right:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{font:800 26px "Archivo",sans-serif;color:var(--navy);display:block}
+.stat small{color:var(--muted);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font:700 12px "Archivo",sans-serif;letter-spacing:.06em;color:var(--grey);text-transform:uppercase;padding:10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:700 12px "Archivo",sans-serif}
+.pill.new{background:#fde8e6;color:var(--red)}.pill.contacted{background:#fff2d6;color:#8a6100}.pill.quoted{background:var(--blue-l);color:var(--blue-d)}.pill.closed{background:#e3f5ea;color:var(--green)}
+.prj-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5ebee}
+.pc div{padding:12px}
+.pc b{display:block;font:700 15px "Archivo",sans-serif;color:var(--navy)}
+.pc small{color:var(--muted)}
+.pc .act{display:flex;gap:6px;margin-top:10px}
+.up{display:flex;gap:10px;align-items:center}
+.up img{width:90px;height:68px;object-fit:cover;border-radius:8px;background:#e5ebee;border:1px solid var(--line)}
+.up .grow{flex:1}
+.modal{position:fixed;inset:0;background:rgba(8,22,31,.6);display:none;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto;z-index:80}
+.modal.on{display:flex}
+.modal .card{width:min(680px,100%)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:600}
+.chk input{width:auto}
+.burger{display:none}
+@media(max-width:860px){
+  #app{grid-template-columns:1fr}
+  aside{position:fixed;left:0;top:0;width:250px;z-index:70;transform:translateX(-100%);transition:.25s}
+  aside.open{transform:none}
+  .burger{display:inline-flex}
+  main{padding:18px}
+  .row,.stats{grid-template-columns:1fr 1fr}
+  .tbl-wrap{overflow-x:auto}
+}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="lg" id="lgForm">
+    <img src="assets/logo.png" alt="">
+    <h2>Admin Login</h2>
+    <p>DIKSHIT ENTERPRISES website panel</p>
+    <div id="lgDemo" class="demo" style="margin-top:14px" hidden>Demo mode (Supabase not connected). Login skip hoga — changes sirf is browser mein save honge.</div>
+    <div id="lgFields">
+      <label>Email</label><input name="email" type="email" required autocomplete="username">
+      <label>Password</label><input name="password" type="password" required autocomplete="current-password">
+    </div>
+    <p id="lgErr" style="color:var(--red);margin-top:10px"></p>
+    <button style="width:100%;justify-content:center;margin-top:14px" id="lgBtn">Login</button>
+  </form>
+</div>
+
+<div id="app">
+  <aside id="side">
+    <div class="b"><img src="assets/logo-mark.png" alt=""><div><b>DIKSHIT ENT.</b><small>Website Admin</small></div></div>
+    <nav id="nav"></nav>
+    <div class="foot">
+      <a class="btn" href="index.html" target="_blank">View Website ↗</a>
+      <button id="logout">Logout</button>
+    </div>
+  </aside>
+  <main>
+    <div class="top"><div style="display:flex;gap:10px;align-items:center"><button class="btn line burger" id="burger">☰</button><h1 id="pgTitle"></h1></div><div id="pgActions"></div></div>
+    <div id="demoNote" class="demo" hidden>Demo mode: data sirf is browser ke localStorage mein hai. Customer enquiries yahan tabhi aayengi jab Supabase connect ho (config.js).</div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="assets/store.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=(s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=(t,bad)=>{const e=$("#toast"); e.textContent=t; e.style.background=bad?"var(--red)":"var(--navy)"; e.classList.add("on"); setTimeout(()=>e.classList.remove("on"),2400);};
+let C, P=[], E=[];
+
+const PAGES = {
+  enquiries:{t:"Customer Enquiries",r:renderEnquiries},
+  profile:{t:"Company Profile",r:renderProfile},
+  contact:{t:"Contact Information",r:renderContact},
+  services:{t:"Services",r:renderServices},
+  projects:{t:"Projects & Gallery",r:renderProjects},
+  banners:{t:"Website Banners",r:renderBanners},
+  testimonials:{t:"Testimonials",r:renderTestimonials},
+  seo:{t:"SEO Metadata",r:renderSEO},
+  backup:{t:"Backup (Demo)",r:renderBackup}
+};
+
+/* ---------- auth ---------- */
+(async()=>{
+  if(DEStore.BROKEN){ $("#lgErr").textContent="Supabase library load nahi hui — internet check karke page reload karo."; $("#lgBtn").disabled=true; return; }
+  if(!DEStore.LIVE){ $("#lgDemo").hidden=false; $("#lgFields").remove(); $("#lgBtn").textContent="Open Admin (Demo)"; }
+  else if(await DEStore.session()) return boot();
+  $("#lgForm").onsubmit=async(e)=>{e.preventDefault(); $("#lgErr").textContent="";
+    try{ const f=new FormData(e.target); await DEStore.login(f.get("email"),f.get("password")); boot(); }
+    catch(err){ $("#lgErr").textContent="Login failed: "+(err.message||err); }};
+})();
+$("#logout").onclick=async()=>{await DEStore.logout(); location.reload();};
+$("#burger").onclick=()=>$("#side").classList.toggle("open");
+
+async function boot(){
+  $("#login").style.display="none"; $("#app").style.display="grid";
+  $("#demoNote").hidden=DEStore.LIVE;
+  [C,P,E]=await Promise.all([DEStore.getContent(),DEStore.getProjects(),DEStore.getEnquiries()]);
+  const keys=Object.keys(PAGES).filter(k=>k!=="backup"||!DEStore.LIVE);
+  $("#nav").innerHTML=keys.map(k=>`<button data-p="${k}">${PAGES[k].t}${k==="enquiries"?`<span class="cnt" id="newCnt"></span>`:""}</button>`).join("");
+  $$("#nav button").forEach(b=>b.onclick=()=>{go(b.dataset.p); $("#side").classList.remove("open");});
+  go(location.hash.slice(1)||"enquiries");
+}
+function go(p){ if(!PAGES[p]) p="enquiries"; location.hash=p; $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p)); $("#pgTitle").textContent=PAGES[p].t; $("#pgActions").innerHTML=""; PAGES[p].r(); updCnt(); }
+function updCnt(){const n=E.filter(e=>e.status==="new").length; const c=$("#newCnt"); if(c){c.textContent=n||""; c.style.display=n?"":"none";}}
+async function save(key,val){ try{ await DEStore.saveContent(key,val); C[key]=val; toast("Saved ✓"); }catch(e){ toast("Save failed: "+e.message,true); } }
+
+/* ---------- reusable upload field ---------- */
+function upField(name,label,val){
+  return `<label>${label}</label><div class="up"><img src="${esc(DEStore.img(val)||"")}" alt="" data-prev="${name}"><div class="grow"><input type="file" accept="image/*" data-up="${name}"><input type="hidden" name="${name}" value="${esc(val||"")}"><div class="hint">JPG/PNG — auto compressed. <a href="#" data-clr="${name}">Remove</a></div></div></div>`;
+}
+function wireUploads(root){
+  $$("[data-up]",root).forEach(inp=>inp.onchange=async()=>{
+    const f=inp.files[0]; if(!f) return; const n=inp.dataset.up; toast("Uploading…");
+    try{ const url=await DEStore.uploadImage(f); $(`[name="${n}"]`,root).value=url; $(`[data-prev="${n}"]`,root).src=url; toast("Image ready — ab Save dabao"); }
+    catch(e){ toast("Upload failed: "+e.message,true); }
+  });
+  $$("[data-clr]",root).forEach(a=>a.onclick=(e)=>{e.preventDefault(); const n=a.dataset.clr; $(`[name="${n}"]`,root).value=""; $(`[data-prev="${n}"]`,root).removeAttribute("src");});
+}
+
+/* ---------- ENQUIRIES ---------- */
+function renderEnquiries(){
+  const st=(s)=>E.filter(e=>e.status===s).length;
+  $("#pgActions").innerHTML=`<button class="btn line" id="csv">Export CSV</button> <button class="btn line" id="rf">Refresh</button>`;
+  $("#rf").onclick=async()=>{E=await DEStore.getEnquiries(); renderEnquiries(); updCnt();};
+  $("#csv").onclick=()=>{const cols=["created_at","name","phone","email","work_type","material","location","area","message","status","notes"];
+    const csv=[cols.join(",")].concat(E.map(r=>cols.map(c=>'"'+String(r[c]??"").replace(/"/g,'""')+'"').join(","))).join("\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"})); a.download="enquiries.csv"; a.click();};
+  $("#view").innerHTML=`<div class="stats">
+    <div class="stat"><b>${E.length}</b><small>Total</small></div><div class="stat"><b>${st("new")}</b><small>New</small></div>
+    <div class="stat"><b>${st("contacted")+st("quoted")}</b><small>In progress</small></div><div class="stat"><b>${st("closed")}</b><small>Closed</small></div></div>
+    <div class="card tbl-wrap">${E.length?`<table><thead><tr><th>Date</th><th>Customer</th><th>Work</th><th>Site</th><th>Status</th><th></th></tr></thead><tbody>${E.map(r=>`
+      <tr><td>${new Date(r.created_at).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}</td>
+      <td><b>${esc(r.name)}</b><br><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>${r.email?`<br><small>${esc(r.email)}</small>`:""}</td>
+      <td>${esc(r.work_type)}<br><small>${esc(r.material)}</small></td>
+      <td>${esc(r.location)}${r.area?`<br><small>${esc(r.area)}</small>`:""}</td>
+      <td><span class="pill ${esc(r.status)}">${esc(r.status)}</span></td>
+      <td><button class="btn sm line" data-open="${r.id}">Open</button></td></tr>`).join("")}</tbody></table>`:`<p style="color:var(--muted)">Abhi koi enquiry nahi aayi.</p>`}</div>`;
+  $$("[data-open]").forEach(b=>b.onclick=()=>openEnq(E.find(x=>String(x.id)===b.dataset.open)));
+}
+function openEnq(r){
+  const wa="https://wa.me/"+(r.phone.replace(/\D/g,"").length===10?"91":"")+r.phone.replace(/\D/g,"");
+  modal(`<h2>${esc(r.name)}</h2><p class="hint">${new Date(r.created_at).toLocaleString("en-IN")}</p>
+    <div class="row" style="margin-top:10px"><div><label>Mobile</label>${esc(r.phone)}</div><div><label>Email</label>${esc(r.email||"—")}</div>
+    <div><label>Work Type</label>${esc(r.work_type)}</div><div><label>Material</label>${esc(r.material)}</div>
+    <div><label>Site</label>${esc(r.location)}</div><div><label>Area</label>${esc(r.area||"—")}</div></div>
+    <label>Details</label><p>${esc(r.message||"—")}</p>
+    <label>Status</label><select id="eSt">${["new","contacted","quoted","closed"].map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select>
+    <label>Internal Notes</label><textarea id="eNt">${esc(r.notes||"")}</textarea>
+    <div class="save-bar"><button id="eSv">Save</button><a class="btn line" href="tel:${esc(r.phone)}">Call</a><a class="btn line" target="_blank" href="${wa}">WhatsApp</a><button class="btn red" id="eDl" style="margin-left:auto">Delete</button><button class="btn line" onclick="closeModal()">Close</button></div>`);
+  $("#eSv").onclick=async()=>{const patch={status:$("#eSt").value,notes:$("#eNt").value}; try{await DEStore.updateEnquiry(r.id,patch); Object.assign(r,patch); closeModal(); renderEnquiries(); updCnt(); toast("Updated ✓");}catch(e){toast(e.message,true);}};
+  $("#eDl").onclick=async()=>{if(!confirm("Delete this enquiry permanently?"))return; try{await DEStore.deleteEnquiry(r.id); E=E.filter(x=>x!==r); closeModal(); renderEnquiries(); updCnt();}catch(e){toast(e.message,true);}};
+}
+
+/* ---------- PROFILE ---------- */
+function renderProfile(){
+  const p=C.profile;
+  $("#view").innerHTML=`<div class="card"><form id="f">
+    <div class="row"><div><label>Company Name</label><input name="name" value="${esc(p.name)}"></div><div><label>Hindi Name</label><input name="name_hi" value="${esc(p.name_hi)}"></div>
+    <div><label>Business Category</label><input name="category" value="${esc(p.category)}"></div><div><label>Tagline</label><input name="tagline" value="${esc(p.tagline)}"></div>
+    <div><label>Supporting Text</label><input name="support" value="${esc(p.support)}"></div><div><label>Hindi Intro Line</label><input name="intro_hi" value="${esc(p.intro_hi)}"></div></div>
+    <label>About Us</label><textarea name="about" style="min-height:140px">${esc(p.about)}</textarea>
+    <div class="row"><div><label>Established Year</label><input name="established" value="${esc(p.established)}" placeholder="Khali rakho jab tak confirm na ho"></div>
+    <div><label>Experience</label><input name="experience" value="${esc(p.experience)}" placeholder="Khali rakho jab tak confirm na ho"></div></div>
+    <p class="hint">Established / Experience khali ho to website par nahi dikhega.</p>
+    <div class="save-bar"><button>Save Profile</button></div></form></div>`;
+  $("#f").onsubmit=(e)=>{e.preventDefault(); save("profile",Object.assign({},p,Object.fromEntries(new FormData(e.target))));};
+}
+
+/* ---------- CONTACT ---------- */
+function renderContact(){
+  const k=JSON.parse(JSON.stringify(C.contact));
+  const draw=()=>{$("#view").innerHTML=`<div class="card"><form id="f">
+    <div class="row"><div><label>Email</label><input name="email" value="${esc(k.email)}"></div><div><label>Location</label><input name="location" value="${esc(k.location)}"></div></div>
+    <label>WhatsApp Number (verify karke hi daalo)</label><input name="whatsapp" value="${esc(k.whatsapp)}" placeholder="+91XXXXXXXXXX — khali = WhatsApp button hidden">
+    <h3 style="margin:22px 0 4px">Contact Persons</h3>
+    <div id="pl">${k.persons.map((p,i)=>`<div class="item"><button type="button" class="btn sm red x" data-del="${i}">Remove</button><div class="row"><div><label>Name</label><input data-i="${i}" data-f="name" value="${esc(p.name)}"></div><div><label>Phone</label><input data-i="${i}" data-f="phone" value="${esc(p.phone)}"></div></div></div>`).join("")}</div>
+    <button type="button" class="btn line" id="add">+ Add Person</button>
+    <div class="save-bar"><button>Save Contact Info</button></div></form></div>`;
+    $$("[data-f]").forEach(i=>i.oninput=()=>k.persons[i.dataset.i][i.dataset.f]=i.value);
+    $$("[data-del]").forEach(b=>b.onclick=()=>{k.persons.splice(b.dataset.del,1); draw();});
+    $("#add").onclick=()=>{k.persons.push({name:"",phone:""}); draw();};
+    $("#f").onsubmit=(e)=>{e.preventDefault(); const f=Object.fromEntries(new FormData(e.target)); k.email=f.email; k.location=f.location; k.whatsapp=f.whatsapp.trim(); k.persons=k.persons.filter(p=>p.name||p.phone); save("contact",k);};
+  }; draw();
+}
+
+/* ---------- generic list editor ---------- */
+function listEditor(key,fields,blank,intro,after){
+  const list=JSON.parse(JSON.stringify(C[key]||[]));
+  const draw=()=>{
+    $("#view").innerHTML=`${intro||""}<div class="card"><div id="L">${list.map((it,i)=>`<div class="item">
+      <div style="position:absolute;top:12px;right:12px;display:flex;gap:6px">${i?`<button class="btn sm line" data-up-i="${i}">↑</button>`:""}<button class="btn sm red" data-del="${i}">Remove</button></div>
+      <div style="padding-right:120px"></div>
+      ${fields.map(f=>f.type==="image"?upField(`${f.k}__${i}`,f.l,it[f.k]):f.type==="select"?`<label>${f.l}</label><select data-i="${i}" data-f="${f.k}">${f.opts.map(o=>`<option ${o===it[f.k]?"selected":""}>${o}</option>`).join("")}</select>`:f.type==="area"?`<label>${f.l}</label><textarea data-i="${i}" data-f="${f.k}">${esc(it[f.k])}</textarea>`:`<label>${f.l}</label><input data-i="${i}" data-f="${f.k}" value="${esc(it[f.k])}">`).join("")}
+    </div>`).join("")||'<p class="hint">Koi item nahi.</p>'}</div>
+    <button class="btn line" id="add">+ Add</button><div class="save-bar"><button id="sv">Save</button></div></div>`;
+    $$("[data-f]").forEach(i=>i.oninput=i.onchange=()=>list[i.dataset.i][i.dataset.f]=i.value);
+    $$("[data-del]").forEach(b=>b.onclick=()=>{list.splice(b.dataset.del,1); draw();});
+    $$("[data-up-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.upI; [list[i-1],list[i]]=[list[i],list[i-1]]; draw();});
+    $("#add").onclick=()=>{list.push(Object.assign({},blank)); draw();};
+    wireUploads($("#view"));
+    $("#sv").onclick=()=>{ fields.filter(f=>f.type==="image").forEach(f=>list.forEach((it,i)=>{const h=$(`[name="${f.k}__${i}"]`); if(h) it[f.k]=h.value;})); save(key,list); };
+    if(after) after();
+  }; draw();
+}
+function renderServices(){ listEditor("services",[{k:"title",l:"Service Title"},{k:"icon",l:"Icon",type:"select",opts:["house","crane","rcc","tiles","marble","kota","renovate","labour","tool"]},{k:"desc",l:"Short Description",type:"area"}],{title:"",icon:"tool",desc:""},"",materialCard); }
+function materialCard(){
+  $("#view").insertAdjacentHTML("beforeend",`<div class="card"><h3>With / Without Material section</h3><form id="mf">
+    <label>"With Material" title</label><input name="wt" value="${esc(C.material.with.title)}"><label>Points (one per line)</label><textarea name="wp">${esc(C.material.with.points.join("\n"))}</textarea>
+    <label>"Without Material" title</label><input name="ot" value="${esc(C.material.without.title)}"><label>Points (one per line)</label><textarea name="op">${esc(C.material.without.points.join("\n"))}</textarea>
+    <div class="save-bar"><button>Save Material Section</button></div></form></div>`);
+  $("#mf").onsubmit=(e)=>{e.preventDefault(); const f=Object.fromEntries(new FormData(e.target)); const sp=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);
+    save("material",{with:{title:f.wt,points:sp(f.wp)},without:{title:f.ot,points:sp(f.op)}});};
+}
+function renderBanners(){ listEditor("banners",[{k:"title",l:"Headline (last word highlighted in blue)"},{k:"subtitle",l:"Sub-text",type:"area"},{k:"image",l:"Background Image (optional)",type:"image"}],{title:"",subtitle:"",image:""},
+  `<div class="demo" style="background:var(--blue-l);color:var(--navy)">Ek se zyada banner = home page par auto slider (6 sec).</div>`); }
+function renderTestimonials(){ listEditor("testimonials",[{k:"name",l:"Customer Name"},{k:"place",l:"Area / Work (optional)"},{k:"text",l:"Review Text",type:"area"}],{name:"",place:"",text:""},
+  `<div class="demo">Sirf <b>asli customers</b> ke reviews daalo (unki permission ke saath). Jab tak list khali hai, website par Testimonials section dikhega hi nahi.</div>`); }
+
+/* ---------- PROJECTS ---------- */
+function renderProjects(){
+  $("#pgActions").innerHTML=`<button id="np">+ Add Project</button>`;
+  $("#np").onclick=()=>editProject({title:"",category:"",location:"",description:"",image_url:"",before_url:"",after_url:"",is_sample:false,sort:(P.length+1)});
+  const samples=P.filter(p=>p.is_sample).length;
+  $("#view").innerHTML=`${samples?`<div class="demo">${samples} SAMPLE item(s) abhi dikh rahe hain (label ke saath). Asli project photos add karne ke baad samples delete kar dena.</div>`:""}
+    <div class="prj-list">${P.map(p=>`<div class="pc"><img src="${esc(DEStore.img(p.image_url||p.after_url||p.before_url))}" alt=""><div><b>${esc(p.title)}</b><small>${esc(p.category)}${p.is_sample?" · SAMPLE":""}${p.before_url&&p.after_url?" · Before/After":""}</small>
+    <div class="act"><button class="btn sm line" data-e="${p.id}">Edit</button><button class="btn sm red" data-d="${p.id}">Delete</button></div></div></div>`).join("")||'<p class="hint">Koi project nahi.</p>'}</div>
+    <p class="hint" style="margin-top:14px">Gallery section in sabhi project photos se automatically banta hai.</p>`;
+  $$("[data-e]").forEach(b=>b.onclick=()=>editProject(P.find(p=>String(p.id)===b.dataset.e)));
+  $$("[data-d]").forEach(b=>b.onclick=async()=>{ if(!confirm("Delete this project?"))return; const p=P.find(x=>String(x.id)===b.dataset.d);
+    try{ if(!(DEStore.LIVE&&String(p.id).startsWith("s"))) await DEStore.deleteProject(p.id); P=P.filter(x=>x!==p);
+      if(!DEStore.LIVE && !P.length) localStorage.setItem("de_projects","[]"); renderProjects(); toast("Deleted");}catch(e){toast(e.message,true);} });
+}
+function editProject(p){
+  modal(`<h2>${p.id?"Edit":"Add"} Project</h2><form id="pf">
+    <div class="row"><div><label>Project Title *</label><input name="title" required value="${esc(p.title)}"></div>
+    <div><label>Category *</label><input name="category" list="cats" required value="${esc(p.category)}"><datalist id="cats">${C.services.map(s=>`<option>${esc(s.title)}</option>`).join("")}</datalist></div>
+    <div><label>Location</label><input name="location" value="${esc(p.location)}" placeholder="e.g. Kolar Road, Bhopal"></div><div><label>Display Order</label><input name="sort" type="number" value="${esc(p.sort??0)}"></div></div>
+    <label>Description</label><textarea name="description">${esc(p.description)}</textarea>
+    ${upField("image_url","Main Photo",p.image_url)}
+    <h3 style="margin-top:18px;font-size:16px">Before / After (optional — dono daalo to slider dikhega)</h3>
+    <div class="row"><div>${upField("before_url","Before",p.before_url)}</div><div>${upField("after_url","After",p.after_url)}</div></div>
+    <label class="chk"><input type="checkbox" name="is_sample" ${p.is_sample?"checked":""}> This is a SAMPLE image (not an actual company project)</label>
+    <div class="save-bar"><button>Save Project</button><button type="button" class="btn line" onclick="closeModal()">Cancel</button></div></form>`);
+  wireUploads($("#modal"));
+  $("#pf").onsubmit=async(e)=>{e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
+    const row={...p,...f,sort:+f.sort||0,is_sample:!!f.is_sample}; if(!row.image_url&&!(row.before_url&&row.after_url)){toast("Main photo ya before+after dono daalo",true);return;}
+    try{ await DEStore.saveProject(row); P=await DEStore.getProjects(); closeModal(); renderProjects(); toast("Project saved ✓"); }catch(err){toast(err.message,true);} };
+}
+
+/* ---------- SEO ---------- */
+function renderSEO(){
+  const s=C.seo;
+  $("#view").innerHTML=`<div class="card"><form id="f">
+    <label>Page Title (≈60 chars)</label><input name="title" maxlength="80" value="${esc(s.title)}">
+    <label>Meta Description (≈155 chars)</label><textarea name="description" maxlength="200">${esc(s.description)}</textarea>
+    <label>Keywords (comma separated)</label><textarea name="keywords">${esc(s.keywords)}</textarea>
+    ${upField("og_image","Social Share Image (WhatsApp/Facebook preview)",s.og_image)}
+    <p class="hint" style="margin-top:12px">Note: Google ke liye best result ke liye final title/description index.html ke &lt;head&gt; mein bhi update kar dena (README dekho).</p>
+    <div class="save-bar"><button>Save SEO</button></div></form></div>`;
+  wireUploads($("#view"));
+  $("#f").onsubmit=(e)=>{e.preventDefault(); save("seo",Object.fromEntries(new FormData(e.target)));};
+}
+
+/* ---------- BACKUP (demo) ---------- */
+function renderBackup(){
+  $("#view").innerHTML=`<div class="card"><p>Demo mode ka data download / restore karo.</p><div class="save-bar">
+    <button id="ex">Download Backup (.json)</button><label class="btn line" style="margin:0">Restore<input type="file" id="im" accept=".json" hidden></label><button class="btn red" id="rs">Reset to defaults</button></div></div>`;
+  $("#ex").onclick=()=>{const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(DEStore.exportAll(),null,2)],{type:"application/json"})); a.download="dikshit-site-backup.json"; a.click();};
+  $("#im").onchange=async(e)=>{try{DEStore.importAll(JSON.parse(await e.target.files[0].text())); location.reload();}catch(err){toast("Invalid file",true);}};
+  $("#rs").onclick=()=>{if(confirm("Saara demo data reset ho jayega. Continue?")){DEStore.resetDemo(); location.reload();}};
+}
+
+function modal(html){$("#modalBody").innerHTML=html; $("#modal").classList.add("on");}
+function closeModal(){$("#modal").classList.remove("on");}
+$("#modal").onclick=(e)=>{if(e.target.id==="modal") closeModal();};
+</script>
+</body>
+</html>
