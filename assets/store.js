@@ -13,6 +13,8 @@
 
   /* ---------- Default (genuine) content ---------- */
   const SAMPLE = (n) => "sample:" + n; // rendered as labelled SVG illustration
+  // Free reference photos from Unsplash (unsplash.com/license) — NOT actual company projects
+  const U = (id, w) => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 1200) + "&q=70";
 
   const DEFAULTS = {
     profile: {
@@ -38,14 +40,14 @@
       whatsapp: "" // e.g. "+918435127880" — sirf verify hone ke baad bharo
     },
     services: [
-      { title: "House Construction Work", icon: "house", desc: "New house construction from foundation to finishing, executed with engineer support." },
-      { title: "All Types of Civil Construction", icon: "crane", desc: "Residential, commercial and government civil works of every scale." },
-      { title: "RCC Work", icon: "rcc", desc: "Footings, columns, beams, slabs and other reinforced cement concrete work." },
-      { title: "Tiles Work", icon: "tiles", desc: "Floor and wall tiling for homes, offices and commercial spaces." },
-      { title: "Marble Work", icon: "marble", desc: "Marble flooring, steps, cladding and polishing." },
-      { title: "Kota Stone Work", icon: "kota", desc: "Durable Kota stone flooring for indoor and outdoor areas." },
-      { title: "Renovation Work", icon: "renovate", desc: "Repair, remodelling and upgrading of existing buildings." },
-      { title: "Labour Contract", icon: "labour", desc: "Skilled and unskilled labour supplied on contract for your site." }
+      { title: "House Construction Work", icon: "house", image: U("1605276374104-dee2a0ed3cd6"), desc: "New house construction from foundation to finishing, executed with engineer support." },
+      { title: "All Types of Civil Construction", icon: "crane", image: U("1541888894402-f3b1af908be4"), desc: "Residential, commercial and government civil works of every scale." },
+      { title: "RCC Work", icon: "rcc", image: U("1508450859948-4e04fabaa4ea"), desc: "Footings, columns, beams, slabs and other reinforced cement concrete work." },
+      { title: "Tiles Work", icon: "tiles", image: U("1584354273341-3eb96574e5be"), desc: "Floor and wall tiling for homes, offices and commercial spaces." },
+      { title: "Marble Work", icon: "marble", image: U("1706629503571-c165023a7792"), desc: "Marble flooring, steps, cladding and polishing." },
+      { title: "Kota Stone Work", icon: "kota", image: U("1616179058441-37aa58affac8"), desc: "Durable Kota stone flooring for indoor and outdoor areas." },
+      { title: "Renovation Work", icon: "renovate", image: U("1517581177682-a085bb7ffb15"), desc: "Repair, remodelling and upgrading of existing buildings." },
+      { title: "Labour Contract", icon: "labour", image: U("1582540730843-f4418d96ccbe"), desc: "Skilled and unskilled labour supplied on contract for your site." }
     ],
     material: {
       with: {
@@ -68,7 +70,7 @@
       }
     },
     banners: [
-      { title: "Complete Construction Solutions", subtitle: "Govt. Civil Contractor in Bhopal — house construction, RCC, tiles, marble, Kota stone, renovation & labour contract.", image: "" }
+      { title: "Complete Construction Solutions", subtitle: "Govt. Civil Contractor in Bhopal — house construction, RCC, tiles, marble, Kota stone, renovation & labour contract.", image: U("1504307651254-35680f356dfd", 1920) }
     ],
     testimonials: [], // genuine reviews only — empty = section hidden
     seo: {
@@ -79,11 +81,16 @@
     }
   };
 
+  const RD = "Reference photo for visual purpose only — not an actual company project. Actual project photos will be added here.";
   const DEFAULT_PROJECTS = [
-    { id: "s1", title: "Sample: Residential House", category: "House Construction", location: "", description: "Sample architectural illustration. Actual company project photos will be added here.", image_url: SAMPLE(1), before_url: "", after_url: "", is_sample: true, sort: 1 },
-    { id: "s2", title: "Sample: RCC Frame Structure", category: "RCC Work", location: "", description: "Sample illustration — not an actual company project.", image_url: SAMPLE(2), before_url: "", after_url: "", is_sample: true, sort: 2 },
-    { id: "s3", title: "Sample: Flooring Work", category: "Tiles / Marble / Kota", location: "", description: "Sample illustration — not an actual company project.", image_url: SAMPLE(3), before_url: "", after_url: "", is_sample: true, sort: 3 },
-    { id: "s4", title: "Sample: Renovation (Before / After)", category: "Renovation", location: "", description: "Sample before-and-after layout. Drag the slider to compare.", image_url: "", before_url: SAMPLE(4), after_url: SAMPLE(1), is_sample: true, sort: 4 }
+    { id: "s1", title: "Residential House", category: "House Construction", location: "", description: RD, image_url: U("1580587771525-78b9dba3b914"), before_url: "", after_url: "", is_sample: true, sort: 1 },
+    { id: "s2", title: "RCC Frame Structure", category: "RCC Work", location: "", description: RD, image_url: U("1531834685032-c34bf0d84c77"), before_url: "", after_url: "", is_sample: true, sort: 2 },
+    { id: "s3", title: "Marble Flooring", category: "Tiles / Marble / Kota", location: "", description: RD, image_url: U("1706629503586-2731f65587ae"), before_url: "", after_url: "", is_sample: true, sort: 3 },
+    { id: "s4", title: "Interior Renovation (Before / After)", category: "Renovation", location: "", description: "Reference before-and-after layout — drag the slider to compare. Not an actual company project.", image_url: "", before_url: U("1634586648651-f1fb9ec10d90"), after_url: U("1554995207-c18c203602cb"), is_sample: true, sort: 4 },
+    { id: "s5", title: "Steel Reinforcement (Rebar)", category: "RCC Work", location: "", description: RD, image_url: U("1530863506128-dc9eb5c3e0fc"), before_url: "", after_url: "", is_sample: true, sort: 5 },
+    { id: "s6", title: "Modern Home Exterior", category: "House Construction", location: "", description: RD, image_url: U("1605146769289-440113cc3d00"), before_url: "", after_url: "", is_sample: true, sort: 6 },
+    { id: "s7", title: "Floor Tiling", category: "Tiles / Marble / Kota", location: "", description: RD, image_url: U("1614598632980-35ee54daa5b9"), before_url: "", after_url: "", is_sample: true, sort: 7 },
+    { id: "s8", title: "Site Work in Progress", category: "Civil Construction", location: "", description: RD, image_url: U("1587582423116-ec07293f0395"), before_url: "", after_url: "", is_sample: true, sort: 8 }
   ];
 
   const KEYS = Object.keys(DEFAULTS);
@@ -207,6 +214,14 @@
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${sky}"/><rect y="250" width="400" height="50" fill="#cfd8dc"/>${scenes[n] || scenes[1]}<rect x="10" y="10" width="150" height="26" rx="13" fill="#0E2A3B" opacity=".85"/><text x="85" y="28" font-family="Arial" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">SAMPLE IMAGE</text></svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   };
+  Store.U = U;
+  Store.PHOTOS = {
+    about: U("1503387762-592deb58ef4e", 1000),
+    with: U("1574757987642-5755f0839101", 1000),
+    without: U("1563166423-482a8c14b2d6", 1000)
+  };
+  /* srcset for Unsplash URLs (fast on mobile) */
+  Store.srcset = (u) => (u && u.includes("images.unsplash.com")) ? [480, 800, 1200, 1800].map((w) => u.replace(/([?&])w=\d+/, "$1w=" + w) + " " + w + "w").join(", ") : "";
   Store.img = (u) => (u && u.startsWith("sample:") ? Store.sampleSVG(+u.split(":")[1]) : u);
 
   window.DEStore = Store;

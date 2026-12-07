@@ -268,7 +268,7 @@ function listEditor(key,fields,blank,intro,after){
     if(after) after();
   }; draw();
 }
-function renderServices(){ listEditor("services",[{k:"title",l:"Service Title"},{k:"icon",l:"Icon",type:"select",opts:["house","crane","rcc","tiles","marble","kota","renovate","labour","tool"]},{k:"desc",l:"Short Description",type:"area"}],{title:"",icon:"tool",desc:""},"",materialCard); }
+function renderServices(){ listEditor("services",[{k:"title",l:"Service Title"},{k:"icon",l:"Icon",type:"select",opts:["house","crane","rcc","tiles","marble","kota","renovate","labour","tool"]},{k:"desc",l:"Short Description",type:"area"},{k:"image",l:"Card Photo",type:"image"}],{title:"",icon:"tool",desc:"",image:""},"",materialCard); }
 function materialCard(){
   $("#view").insertAdjacentHTML("beforeend",`<div class="card"><h3>With / Without Material section</h3><form id="mf">
     <label>"With Material" title</label><input name="wt" value="${esc(C.material.with.title)}"><label>Points (one per line)</label><textarea name="wp">${esc(C.material.with.points.join("\n"))}</textarea>
@@ -305,7 +305,7 @@ function editProject(p){
     ${upField("image_url","Main Photo",p.image_url)}
     <h3 style="margin-top:18px;font-size:16px">Before / After (optional — dono daalo to slider dikhega)</h3>
     <div class="row"><div>${upField("before_url","Before",p.before_url)}</div><div>${upField("after_url","After",p.after_url)}</div></div>
-    <label class="chk"><input type="checkbox" name="is_sample" ${p.is_sample?"checked":""}> This is a SAMPLE image (not an actual company project)</label>
+    <label class="chk"><input type="checkbox" name="is_sample" ${p.is_sample?"checked":""}> This is a REFERENCE / SAMPLE photo (not an actual company project) — website par "Reference photo" label dikhega</label>
     <div class="save-bar"><button>Save Project</button><button type="button" class="btn line" onclick="closeModal()">Cancel</button></div></form>`);
   wireUploads($("#modal"));
   $("#pf").onsubmit=async(e)=>{e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
